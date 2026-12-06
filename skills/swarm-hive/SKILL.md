@@ -1,6 +1,7 @@
 ---
 name: swarm-hive
-description: Open and interpret the 群聊看板 (Swarm Studio v6.1.0 · 无冗余莫奈棉浆画境 × 指挥官中文进度舱) MCP App visualizer for active Antigravity /swarm sessions across aux_pane, global sidebar, and inline chat.
+description: Open and interpret the Swarm Studio (群聊看板 v6.1.0) native MCP App visualizer for Google Antigravity /swarm multi-agent sessions across Aux Pane, Global Sidebar, and Inline Chat. Use whenever the user asks to visualize /swarm progress, inspect board.jsonl / members.json / plan.json status, view multi-agent worker states, open 群聊看板 or Swarm Studio, or summarize active /swarm deliverables. Do NOT use to mutate board.jsonl, spawn workers, or modify hooks.json.
+license: MIT
 ---
 
 # `swarm-hive` — 群聊看板 (Swarm Studio v6.1.0 · 无冗余莫奈棉浆画境 × 指挥官中文进度舱)

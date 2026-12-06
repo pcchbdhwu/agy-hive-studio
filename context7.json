@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Swarm Studio (agy-hive-studio)",
+  "description": "Zero-dependency Node.js MCP App visualizer and progress digest plugin for Google Antigravity /swarm multi-agent sessions across Aux Pane, Global Sidebar, and Inline Chat.",
+  "folders": ["skills", "rules"],
+  "excludeFolders": ["i18n", "ui", "tests", "assets", "scripts", ".github", ".claude-plugin"],
+  "excludeFiles": ["LICENSE"],
+  "rules": [
+    "Call open_swarm_hive({}) to render the latest active /swarm session or pass a 36-char conversationId",
+    "Do not manually poll poll_hive_snapshot in a loop; the embedded MCP App polls automatically with ETag backoff",
+    "Treat .system_generated/swarm/{board.jsonl,members.json,plan.json} as strictly read-only"
+  ]
+}

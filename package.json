@@ -1,0 +1,33 @@
+{
+  "name": "agy-hive-studio",
+  "version": "6.1.0",
+  "description": "Zero-dependency native MCP App visualizer (WebGL2 Monet Atelier + Zero-Token Chinese Digest Folio) for Google Antigravity /swarm multi-agent teams.",
+  "type": "module",
+  "license": "MIT",
+  "mcpName": "io.github.pcchbdhwu/agy-hive-studio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pcchbdhwu/agy-hive-studio.git"
+  },
+  "homepage": "https://github.com/pcchbdhwu/agy-hive-studio",
+  "bin": {
+    "agy-hive-studio": "./scripts/install.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/test-swarm-hive.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "antigravity",
+    "antigravity-plugin",
+    "agy",
+    "mcp",
+    "mcp-app",
+    "multi-agent",
+    "swarm",
+    "visualizer",
+    "webgl2"
+  ]
+}

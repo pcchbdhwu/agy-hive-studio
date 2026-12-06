@@ -1,0 +1,17 @@
+{
+  "name": "agy-hive-studio",
+  "owner": {
+    "name": "pcchbdhwu"
+  },
+  "plugins": [
+    {
+      "name": "agy-hive-studio",
+      "description": "Google Antigravity /swarm MCP App visualizer and Gemini Token-0 prefix caching & thinkingLevel routing skills.",
+      "source": "./",
+      "skills": [
+        "./skills/swarm-hive",
+        "./skills/google-model-mastery"
+      ]
+    }
+  ]
+}

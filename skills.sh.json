@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Google Antigravity Swarm & Model Optimization",
+      "description": "Native /swarm MCP App visualizer guide and evidence-backed Gemini caching, thinkingLevel, and structured output best practices.",
+      "skills": ["swarm-hive", "google-model-mastery"]
+    }
+  ]
+}

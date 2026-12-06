@@ -1,0 +1,24 @@
+# agy-hive-studio
+
+> Zero-dependency Node.js 20+ native MCP App visualizer (`ui://swarm-hive/app.html`, `text/html;profile=mcp-app`) and 0-LLM Chinese progress digest for Google Antigravity `/swarm` multi-agent sessions across Aux Pane, Global Sidebar, and Inline Chat.
+
+Base URL: https://raw.githubusercontent.com/pcchbdhwu/agy-hive-studio/main/
+
+### Quickstart & Constraints
+- One-line plugin install: `agy plugin install https://github.com/pcchbdhwu/agy-hive-studio` or `npx github:pcchbdhwu/agy-hive-studio`
+- One-line skills install: `npx skills add pcchbdhwu/agy-hive-studio`
+- Primary MCP tool: `open_swarm_hive({ "conversationId"?: "<36-char-uuid>" })` (empty object `{}` auto-selects the most recently active `/swarm`).
+- App-internal tools (`visibility: ["app"]`): `poll_hive_snapshot({ "conversationId"?, "etag"? })` (`<= 40ms` warm ETag delta check) and `list_swarms({ "limit"?: 12 })`.
+- Safety & Non-goals: Strictly read-only over `<appDataDir>/brain/<id>/.system_generated/swarm/{board.jsonl,members.json,plan.json}`. Zero `node_modules`, zero `hooks.json`, zero network calls (`default-src 'none'`). Does NOT spawn, kill, or message `/swarm` workers.
+
+## Core Documentation
+- [Full Single-File Reference](llms-full.txt): Complete JSON-RPC tool schemas, Snapshot v2 payload contract, state derivation rules, and installation paths in one file.
+- [README & Surface Guide](README.md): Problem-to-tool mapping, comparison matrix, and copy-paste MCP config.
+- [Swarm Hive Skill](skills/swarm-hive/SKILL.md): Surface navigation and status badge interpretation.
+- [Google Model Mastery Skill](skills/google-model-mastery/SKILL.md): Official Antigravity `.md` doc mirrors, Token-0 prefix caching, `thinkingLevel` routing, and `response_schema` guide.
+- [Agent Operating Rules](rules/swarm-hive-agent-rules.md): Guardrails for AI agents calling `open_swarm_hive`.
+
+## Manifests & Verification
+- [Antigravity Plugin Manifest](plugin.json): Official `v6.1.0` plugin schema and entrypoints.
+- [MCP Registry Manifest](server.json): Official MCP Registry server metadata (`io.github.pcchbdhwu/agy-hive-studio`).
+- [Verification Suite](tests/test-swarm-hive.mjs): 10 self-contained `node:test` K1/K2/K3 unit, stdio RPC, and HTML CSP tests.

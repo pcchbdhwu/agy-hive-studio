@@ -1,6 +1,7 @@
 ---
 name: google-model-mastery
-description: Concise, evidence-backed guide to Google Antigravity docs mirrors, Gemini prefix caching, thinkingLevel routing, response_schema structured outputs, and deterministic-vs-LLM boundaries.
+description: Evidence-backed guide to Google Antigravity .md documentation mirrors (llms.txt), Gemini Token-0 static prefix caching, thinkingLevel / thinkingBudget effort routing, response_schema structured JSON outputs, and ADK deterministic-script vs LLM boundaries. Use whenever optimizing Gemini API or Antigravity prompts, debugging low cacheRead hit rates, configuring thinkingLevel tiers, enforcing strict JSON schemas, or offloading deterministic checks from LLMs to scripts.
+license: MIT
 ---
 
 # `google-model-mastery` — Google 官方模型与 Antigravity 提效守则

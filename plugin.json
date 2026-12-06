@@ -1,11 +1,29 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "agy-hive-studio",
   "displayName": "群聊看板 (Swarm Studio)",
   "version": "6.1.0",
-  "description": "无冗余莫奈棉浆画境 × 指挥官中文进度舱 (Swarm Studio v6.1.0) — Zero-dependency native MCP App visualizer with WebGL2 Monet Cotton Atelier, Zero-Token Chinese Semantic Humanizer & Commander Digest Folio for Google Antigravity /swarm teams, plus Google Model-Mastery skill pack.",
+  "description": "Zero-dependency native MCP App visualizer (WebGL2 Monet Atelier + Zero-Token Chinese Digest Folio) across Aux Pane, Global Sidebar & Inline Chat for Antigravity /swarm.",
+  "author": {
+    "name": "pcchbdhwu",
+    "url": "https://github.com/pcchbdhwu"
+  },
+  "homepage": "https://github.com/pcchbdhwu/agy-hive-studio",
+  "repository": "https://github.com/pcchbdhwu/agy-hive-studio",
+  "license": "MIT",
   "logo": "assets/logo.svg",
+  "keywords": [
+    "antigravity",
+    "swarm",
+    "mcp-app",
+    "visualizer",
+    "multi-agent",
+    "webgl2",
+    "chinese"
+  ],
   "suggestedPrompts": [
     "打开群聊看板查看当前 /swarm 莫奈海风棉浆画案与实时手账对话",
-    "用 google-model-mastery 规范优化当前 prompt 缓存前缀与路由"
+    "Open Swarm Studio to inspect active /swarm worker progress and deliverables",
+    "用 google-model-mastery 规范优化当前 prompt 缓存前缀与思考档位路由"
   ]
 }

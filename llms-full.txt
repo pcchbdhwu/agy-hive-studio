@@ -1,0 +1,54 @@
+# agy-hive-studio — Complete Single-File LLM Reference (`llms-full.txt`)
+
+Repository: https://github.com/pcchbdhwu/agy-hive-studio
+Version: 6.1.0
+License: MIT
+MCP Registry ID: `io.github.pcchbdhwu/agy-hive-studio`
+Runtime: Node.js >= 20.0.0 stdlib ONLY (`0` npm dependencies)
+
+## 1. Installation Commands
+1. Official Antigravity CLI:
+   `agy plugin install https://github.com/pcchbdhwu/agy-hive-studio`
+2. Universal cross-platform Node installer (copies plugin into `~/.gemini/config/plugins/agy-hive-studio`):
+   `npx github:pcchbdhwu/agy-hive-studio` (optional `--target /custom/plugins/dir`)
+3. Skills CLI (`skills.sh`):
+   `npx skills add pcchbdhwu/agy-hive-studio`
+4. Manual `mcp_config.json`:
+   `{"mcpServers": {"hive": {"command": "node", "args": ["/path/to/agy-hive-studio/server/hive-mcp-server.mjs"]}}}`
+   (Optional env: `HIVE_APP_DATA_DIR` overrides `~/.gemini/antigravity`.)
+
+## 2. MCP Server Protocol & Resources (`server/hive-mcp-server.mjs`)
+- Transport: JSON-RPC 2.0 over `stdio` (`protocolVersion: "2025-03-26"`).
+- Resource:
+  - URI: `ui://swarm-hive/app.html`
+  - MIME: `text/html;profile=mcp-app`
+  - Security: Self-contained single-file bundle (`ui/dist/app.html`, `< 4.0 MiB`, `0` external `http(s)://` references, `0` `<input>`/`<textarea>`/`<select>` elements).
+- Tools:
+  1. `open_swarm_hive`:
+     - Input: `{"conversationId"?: string}` (`additionalProperties: false`).
+     - Antigravity UI entrypoints: `aux_pane` ("群聊看板 (Swarm Studio)"), `global` ("群聊看板 (Swarm Studio)"), plus inline chat widget (`_meta.ui.resourceUri = "ui://swarm-hive/app.html"`).
+     - Output: `{ content: [{ type: "text", text: summary }], structuredContent: SnapshotV2 }`.
+  2. `poll_hive_snapshot` (`_meta.ui.visibility: ["app"]`):
+     - Input: `{"conversationId"?: string, "etag"?: string}`.
+     - Returns `{ unchanged: true, etag, swarmId }` in `<= 40ms` when ETag matches, or full `SnapshotV2` (`<= 256 KiB` capped even on 5,000-post boards).
+  3. `list_swarms` (`_meta.ui.visibility: ["app"]`):
+     - Input: `{"limit"?: number}` (default `12`, max `20`).
+     - Returns recent `/swarm` sessions sorted descending by `mtimeMs`.
+
+## 3. State Derivation Contract (`server/swarm-reader.mjs` — `hive.snapshot/2`)
+- Reads `<HIVE_APP_DATA_DIR>/brain/<conversationId>/.system_generated/swarm/{board.jsonl,members.json,plan.json}` read-only.
+- Member status derivation:
+  - `completed`: Latest board receipt from member after its last `@mention` assignment carries completion tag (`[done]`, `[review]`, `[verdict]`, `[report]`, `[accepted]`, `VERDICT: PASS`), OR passive `monitor`/`monitor-*` finished cleanly. (`[review-request]` resets `done` until next reply.)
+  - `working`: `wake_mode === "working"` or `last_read_seq > wait_since`.
+  - `waiting`: `last_read_seq === wait_since`.
+  - `aborted`: `killed === true` without completion receipt.
+  - `unknown`: Missing fields (appended to `warnings[]`).
+- Privacy invariant: `transcript.jsonl` is scanned strictly for numeric `input_tokens`, `output_tokens`, and `cache_read_tokens`; raw message `content` and `thinking` strings are never returned.
+
+## 4. Bundled Skills
+1. `skills/swarm-hive/SKILL.md`: Surface navigation (`融合` 65/35 split, `画境` WebGL2 stage, `手账` digest) and status badge reference.
+2. `skills/google-model-mastery/SKILL.md`: Antigravity `https://antigravity.google/llms.txt` `.md` doc mirrors, Gemini Token-0 static prefix caching, `thinkingLevel` effort routing, `response_schema`, and ADK deterministic script boundaries.
+
+## 5. Verification Commands
+- `node --test tests/test-swarm-hive.mjs` (10/10 deterministic synthetic tests)
+- `agy plugin validate . --strict` (0 errors, 0 warnings)

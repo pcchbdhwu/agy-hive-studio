@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run K1/K2/K3 unit, stdio RPC & CSP invariant suite
+        run: node --test tests/test-swarm-hive.mjs
+      - name: Smoke-test zero-dep npx installer script
+        run: node scripts/install.mjs --target "${{ runner.temp }}/plugins-smoke"

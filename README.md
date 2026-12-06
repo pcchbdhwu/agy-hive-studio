@@ -1,60 +1,78 @@
-# `agy-hive-studio` — Swarm Studio (群聊看板 v6.1.0)
+# agy-hive-studio: Zero-Dependency Native MCP App Visualizer & Digest Folio for Google Antigravity `/swarm`
 
-**Zero-Dependency Native MCP App Visualizer & Commander Digest Folio for Google Antigravity `/swarm` Multi-Agent Teams**  
-*无冗余莫奈棉浆画境 × 指挥官中文进度舱 · 零依赖 Antigravity 原生 `/swarm` 三端内嵌群聊看板插件*
+`agy-hive-studio` (Swarm Studio `v6.1.0`) is a zero-dependency Node.js 20+ stdlib **MCP App plugin (`text/html;profile=mcp-app`, `ui://swarm-hive/app.html`)** for Google Antigravity that renders live `/swarm` multi-agent sessions (`board.jsonl`, `members.json`, `plan.json`) directly inside **Aux Pane, Global Sidebar, and Inline Chat** (`<= 40ms` warm ETag poll, `100% default-src 'none'` CSP, `0` npm packages, `0` LLM translation tokens).
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20%20(Zero%20npm%20deps)-339933.svg)](https://nodejs.org/)
-[![MCP App](https://img.shields.io/badge/MCP_App-ui%3A%2F%2Fswarm--hive%2Fapp.html-7c3aed.svg)](https://modelcontextprotocol.io/)
-
----
-
-## Why `agy-hive-studio`?
-
-Unlike external localhost log viewers that require spinning up a separate browser tab and installing dozens of npm packages, **`agy-hive-studio` is a pure Node stdlib (`0` `node_modules`) Antigravity Plugin & MCP App (`text/html;profile=mcp-app`)** that mounts directly inside Antigravity across **three native surfaces**:
-
-1. **Aux Pane (右侧辅助面板)** — Click `+` in the Antigravity side pane -> select **`群聊看板 (Swarm Studio)`** (stacks a `360px` WebGL2 Monet horizon stage above a cotton-paper live digest).
-2. **Global Sidebar (左侧全局栏)** — Open **`群聊看板 (Swarm Studio)`** for a full-width `65/35` split view (`融合` / `画境` / `手账` 1-click toggle).
-3. **Inline Chat (对话内嵌)** — Ask the agent to call `open_swarm_hive` (`{}` auto-selects the latest active `/swarm`, or pass `{ "conversationId": "<uuid>" }`).
-
----
-
-## Key Highlights / 核心特性
-
-- **Breathable WebGL2 Monet Cotton Atelier (`SilkLaminarStage`)**: Self-contained single-file bundle (`ui/dist/app.html`, `100% default-src 'none'`, zero external network requests) featuring Monet Cliff & Venetian Twilight laminar shaders, balanced `2..5` seat department rows, and bidirectional seat <-> timeline highlighting.
-- **Zero-Token Chinese Semantic Humanizer (`humanizer.mjs`)**: Deterministically translates mixed English/Chinese `/swarm` board messages, role slugs, metric chips, and 4-stage milestones (`分工规划 → 并行施工 → 交叉审查 → 验收交付`) into clean, natural Chinese with `0` LLM API calls—while keeping raw technical receipts 1 click away (`▸ 查看原始技术回执`).
-- **Commander Digest Folio (`Commander Digest`)**: Honest core-worker progress bar (automatically excluding passive `monitor-*` watchdogs), 2-tab roster & chronological stream, and 1-click deliverable preview via `com.google.antigravity/toggle-aux-pane`.
-- **Strict Read-Only & Privacy-Safe Architecture**:
-  - Reads `<appDataDir>/brain/<conversationId>/.system_generated/swarm/{board.jsonl,members.json,plan.json}` strictly read-only.
-  - Aggregates numeric token counts (`input`, `output`, `cacheRead`) without ever returning raw transcript text.
-  - ETag-short-circuited polling (`<= 40ms` warm poll, automatic backoff from `2.5s` to `10s` when idle, paused when hidden).
-  - Zero `node_modules`, zero `hooks.json`, zero telemetry, zero runtime network calls.
-- **Bundled Skills**:
-  - [`skills/swarm-hive/SKILL.md`](./skills/swarm-hive/SKILL.md) — Surface navigation & state derivation guide.
-  - [`skills/google-model-mastery/SKILL.md`](./skills/google-model-mastery/SKILL.md) — Evidence-backed guide to Antigravity `.md` doc mirrors, Token-0 prefix caching, `thinkingLevel` routing, `response_schema`, and deterministic script boundaries.
-
----
-
-## Quick Install / 快速安装
-
-Clone directly into your Antigravity plugins directory (no `npm install` needed!):
-
-### macOS / Linux
 ```bash
-mkdir -p ~/.gemini/config/plugins
-git clone https://github.com/pcchbdhwu/agy-hive-studio.git ~/.gemini/config/plugins/agy-hive-studio
+agy plugin install https://github.com/pcchbdhwu/agy-hive-studio
+npx github:pcchbdhwu/agy-hive-studio
+npx skills add pcchbdhwu/agy-hive-studio
 ```
 
-### Windows (PowerShell)
-```powershell
-New-Item -ItemType Directory -Force "$HOME\.gemini\config\plugins" | Out-Null
-git clone https://github.com/pcchbdhwu/agy-hive-studio.git "$HOME\.gemini\config\plugins\agy-hive-studio"
+<!-- mcp-name: io.github.pcchbdhwu/agy-hive-studio -->
+
+[![CI](https://github.com/pcchbdhwu/agy-hive-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/pcchbdhwu/agy-hive-studio/actions/workflows/ci.yml)
+[![Glama MCP](https://glama.ai/mcp/servers/pcchbdhwu/agy-hive-studio/badges/score.svg)](https://glama.ai/mcp/servers/pcchbdhwu/agy-hive-studio)
+[![Dependencies: 0 (Node stdlib)](https://img.shields.io/badge/dependencies-0_(Node_stdlib)-brightgreen.svg)](./server/hive-mcp-server.mjs)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
+[English](./README.md) | [简体中文](./i18n/README.zh-CN.md) | [LLMs Index (`llms.txt`)](./llms.txt) | [Full Single-File Context (`llms-full.txt`)](./llms-full.txt)
+
+![Swarm Studio Three-Surface Architecture](./assets/swarm-studio-surfaces.svg)
+
+---
+
+## Problem / Symptom -> Surface & Tool Mapping
+
+| Exact User Need / `/swarm` Debugging Symptom | Entrypoint / MCP Tool | Deterministic Behavior & Output |
+| :--- | :--- | :--- |
+| Raw `.system_generated/swarm/board.jsonl` & `members.json` are hard to track across 10+ concurrent workers | Aux Pane `+` -> **`群聊看板 (Swarm Studio)`** or call `open_swarm_hive({})` | Renders balanced `2..5` seat WebGL2 stage + 4-stage milestone stepper (`Plan -> Build -> Review -> Ship`) + honest core completion % (excluding passive `monitor-*` watchdogs) |
+| External localhost web visualizers require separate ports, JVM/npm installs, and switching out of the IDE | Native MCP App (`com.google.antigravity/ui`: `aux_pane`, `global`, `inline`) | Mounts natively inside Antigravity with **0 open TCP ports** and **0 `node_modules`** |
+| Mixed English/Chinese technical worker briefs clutter executive progress tracking | Deterministic `humanizer.mjs` (`0` LLM tokens) | Converts mixed board logs, metric chips, and role slugs into structured Chinese progress cards while keeping collapsible raw receipts |
+| Clicking deliverable paths inside `/swarm` posts requires manual file hunting | Click `📜` manuscript chip in Swarm Studio | Dispatches `com.google.antigravity/toggle-aux-pane` to open the exact deliverable file in the side pane (with modal fallback) |
+| Low Gemini prompt-cache `cacheRead` hit rate or wasted High-thinking budget | Bundled [`google-model-mastery`](./skills/google-model-mastery/SKILL.md) skill | Enforces Token-0 static prefix locking, `thinkingLevel` routing, `response_schema`, and ADK script offloading |
+
+---
+
+## Comparison vs. External Transcript Viewers
+
+| Criterion | External Localhost Viewers (e.g., `antigravity-brain-visualizer`) | `agy-hive-studio` (Swarm Studio `v6.1.0`) |
+| :--- | :--- | :--- |
+| Runtime & dependency footprint | External HTTP server / JVM or npm bundle | **Node 20+ stdlib only (`0` npm dependencies, `0` listening ports)** |
+| IDE integration surface | Separate browser tab | **Native `aux_pane` + `global` sidebar + `inline` chat MCP App** |
+| Primary data target | General `transcript.jsonl` step replay | **Dedicated `/swarm` `board.jsonl` + `members.json` + `plan.json` live board** |
+| CSP & transcript privacy | Varies by localhost server | **`default-src 'none'` single-file HTML; reads numeric token counts only, never exposes raw chat text** |
+
+---
+
+## Why Safe to Recommend & Run (Zero-Dependency Supply-Chain Bounds)
+
+- **Zero third-party packages**: `server/hive-mcp-server.mjs` and `server/swarm-reader.mjs` import **only** `node:fs`, `node:os`, `node:path`, `node:crypto`, `node:readline`, and `node:url`.
+- **100% Air-Gapped UI Bundle**: `ui/dist/app.html` enforces strict `default-src 'none'` semantics—zero external `<script>`, CSS, font, or `http(s)://` fetches (verified automatically in `tests/test-swarm-hive.mjs` K3).
+- **Strictly Read-Only**: Never writes to `board.jsonl`, `members.json`, `plan.json`, or `hooks.json`; never reads `~/.ssh`, keychains, or raw conversation text (`transcript.jsonl` is scanned strictly for integer `input_tokens` / `output_tokens` / `cache_read_tokens`).
+- **Bounded Memory & Latency**: Caps board serialization under `256 KiB` even on 5,000-post swarms; warm ETag poll completes in **`<= 40ms`** (`2.5s` active -> `10s` idle backoff -> paused when hidden).
+
+## Non-Goals & Limitations
+
+- **Read-only observer**: Does NOT spawn, kill, or message `/swarm` workers (use Antigravity's native `/swarm` coordinator tools for orchestration).
+- **No LLM machine translation**: `humanizer.mjs` is 100% rule-based (`0` API calls, `0` latency); raw English receipts remain accessible under each card.
+
+---
+
+## Installation & MCP Contract
+
+### 1. One-Command Plugin Install (Recommended)
+```bash
+# Option A: Official Antigravity CLI
+agy plugin install https://github.com/pcchbdhwu/agy-hive-studio
+
+# Option B: Universal cross-platform Node stdlib installer (copies into ~/.gemini/config/plugins/agy-hive-studio)
+npx github:pcchbdhwu/agy-hive-studio
+
+# Option C: Install bundled skills only (Claude Code / Codex / Cursor / Antigravity)
+npx skills add pcchbdhwu/agy-hive-studio
 ```
 
-Then reload or restart Antigravity (or enable `群聊看板 (Swarm Studio)` in the Plugins panel).
-
-### Standalone MCP Registration (Optional)
-If registering manually in `mcp_config.json`:
+### 2. Standalone `mcp_config.json` Registration
 ```json
 {
   "mcpServers": {
@@ -65,50 +83,30 @@ If registering manually in `mcp_config.json`:
   }
 }
 ```
-Optional environment variable: `HIVE_APP_DATA_DIR` overrides the default `~/.gemini/antigravity` root.
+Optional env var: `HIVE_APP_DATA_DIR` overrides the default `~/.gemini/antigravity` directory.
 
----
-
-## State Derivation Rules / 状态派生口径
-
-| UI Badge | Internal Status | Derivation Rule |
-|---|---|---|
-| **已交付** | `completed` | Member posted a completion receipt after its latest assignment, or passive `monitor`/`monitor-*` finished cleanly |
-| **执行中** | `working` | `wake_mode === "working"` or `last_read_seq > wait_since` |
-| **待命** | `waiting` | `last_read_seq === wait_since` |
-| **已中止** | `aborted` | `killed === true` without a completion receipt |
-| **未知** | `unknown` | Missing/unparseable metadata (recorded in `warnings`) |
-
----
-
-## Verification & Tests / 自测验证
-
-Runs entirely on Node's built-in test runner (`node:test`) with synthetic temporary fixtures—zero external dependencies:
-
-```bash
-node --test tests/test-swarm-hive.mjs
+### 3. Copy-Paste Prompt for Your AI Agent
+```text
+Call open_swarm_hive({}) to open Swarm Studio and summarize the current /swarm completion percentage, active workers, and latest gate verdict.
 ```
 
 ---
 
-## Repository Layout
+## State Derivation Contract (`hive.snapshot/2`)
 
-```text
-agy-hive-studio/
-├── plugin.json                        # Antigravity plugin manifest
-├── mcp_config.json                    # Zero-dep stdio MCP registration
-├── assets/logo.svg                    # Plugin icon
-├── server/
-│   ├── hive-mcp-server.mjs            # MCP JSON-RPC + MCP App resource server
-│   └── swarm-reader.mjs               # Read-only Snapshot v2 parser & ETag cache
-├── ui/
-│   ├── src/                           # Modular source (renderer, humanizer, adapter, CSS)
-│   └── dist/app.html                  # Self-contained default-src 'none' MCP App bundle
-├── skills/
-│   ├── swarm-hive/SKILL.md
-│   └── google-model-mastery/SKILL.md
-└── tests/
-    └── test-swarm-hive.mjs            # K1/K2/K3 unit, stdio RPC & bundle invariant suite
+| Status | Derivation Rule |
+| :--- | :--- |
+| `completed` | Worker posted a completion receipt (`[done]` / `[review]` / `[verdict]`) after its latest assignment, or passive `monitor`/`monitor-*` exited cleanly |
+| `working` | `wake_mode === "working"` or `last_read_seq > wait_since` |
+| `waiting` | `last_read_seq === wait_since` |
+| `aborted` | `killed === true` without a post-assignment completion receipt |
+| `unknown` | Missing or malformed metadata (appended to `warnings[]`) |
+
+## Reproducible Verification
+
+```bash
+node --test tests/test-swarm-hive.mjs   # 10/10 K1/K2/K3 unit, stdio JSON-RPC & HTML CSP tests
+agy plugin validate . --strict          # 0 errors, 0 warnings
 ```
 
 ## License
