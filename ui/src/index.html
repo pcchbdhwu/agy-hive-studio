@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-view="split" data-realm="0" data-bubbles="focus" data-silk="flowing" data-folio-tab="roster">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>群聊看板 · 莫奈棉浆画境 × 指挥官中文进度舱 (Swarm Studio v6.1.0)</title>
+  <style>/*__INLINE_FONTS__*//*__INLINE_CSS__*/</style>
+</head>
+<body>
+  <!-- Subtle Plein-Air Coastal Botanical Watermark for Cotton Folio -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <g id="atelier-folio-motif" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 162 C 18 106, 52 56, 112 24 C 138 11, 162 7, 188 6" stroke="#537FA3" stroke-width="1.15"/>
+        <path d="M10 116 C 34 80, 72 52, 124 38" stroke="#AF8654" stroke-width="0.95"/>
+        <path d="M26 180 C 44 134, 76 96, 122 72" stroke="#6E99BA" stroke-width="0.9"/>
+        <circle cx="98" cy="30" r="3" fill="#E6BE78" stroke="#9C7A4C" stroke-width="0.75"/>
+        <circle cx="64" cy="66" r="2.5" fill="#D88A70" stroke="#9C7A4C" stroke-width="0.7"/>
+        <circle cx="144" cy="20" r="2.3" fill="#8AB2D4"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- 1. Clean Overlaid Hairline Topbar (40px, ZERO decorative intro clutter, ZERO floating overlays) -->
+  <header class="studio-topbar" data-gate="topbar" role="banner">
+    <div class="topbar-sky-band">
+      <div class="topbar-left">
+        <span id="topbar-status-dot" class="topbar-status-dot" data-tone="waiting" aria-hidden="true"></span>
+
+        <button
+          type="button"
+          id="conv-switcher-btn"
+          class="hairline-btn conv-switcher-btn"
+          data-gate="switcher-trigger"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-label="切换协作项目会话"
+        >
+          <span id="conv-current-title" class="conv-switcher-label">群聊看板</span>
+          <svg class="conv-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 6.2L8 10.2L12 6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div id="conv-popover" class="conv-popover" data-gate="switcher-menu" popover="auto" role="group" aria-label="选择历史协作会话"></div>
+      </div>
+
+      <nav class="topbar-center" aria-label="协作轮次切换">
+        <div id="wave-tabs" class="wave-tabs" role="tablist"></div>
+      </nav>
+    </div>
+
+    <div class="topbar-folio-band">
+      <div class="realm-switcher" role="group" aria-label="海天显影原典切换">
+        <button type="button" class="hairline-btn realm-btn" data-realm-idx="0" aria-pressed="true" title="莫奈海崖显影">
+          <span class="realm-swatch" data-swatch="monet" aria-hidden="true"></span>
+          <span>莫奈海崖</span>
+        </button>
+        <button type="button" class="hairline-btn realm-btn" data-realm-idx="1" aria-pressed="false" title="威尼斯流金暮色">
+          <span class="realm-swatch" data-swatch="turner" aria-hidden="true"></span>
+          <span>威尼斯暮色</span>
+        </button>
+      </div>
+
+      <span class="topbar-sep realm-sep" aria-hidden="true">·</span>
+
+      <button
+        type="button"
+        id="silk-pause-btn"
+        class="hairline-btn silk-topbar-btn"
+        aria-pressed="true"
+        title="切换海天画境流动与定格"
+      >
+        <span id="silk-pause-glyph" class="silk-pause-glyph" aria-hidden="true">✦</span>
+        <span id="silk-pause-text">定格</span>
+      </button>
+
+      <span class="topbar-sep" aria-hidden="true">·</span>
+
+      <button
+        type="button"
+        id="bubbles-toggle-btn"
+        class="hairline-btn"
+        aria-pressed="false"
+        title="切换焦点轻语与全员轻语"
+      >焦点轻语</button>
+
+      <span class="topbar-sep" aria-hidden="true">·</span>
+
+      <div class="view-switcher" role="group" aria-label="视图模式切换">
+        <button type="button" class="hairline-btn view-btn" data-view-mode="split" aria-pressed="true">融合</button>
+        <button type="button" class="hairline-btn view-btn" data-view-mode="lounge" aria-pressed="false">画境</button>
+        <button type="button" class="hairline-btn view-btn" data-view-mode="chat" aria-pressed="false">手账</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Full-Height Split-Horizon Atelier Workspace -->
+  <main class="studio-workspace" id="studio-workspace">
+    <!-- Left 65% (or Top 360px in aux_pane): Clean Breathable Monet Cliff/Sky + Grounded Cotton-Paper Chibi Seats -->
+    <section id="lounge-pane" class="lounge-pane" data-gate="stage" aria-label="莫奈海天流彩棉浆画境">
+      <canvas id="silk-canvas" class="silk-canvas" aria-hidden="true"></canvas>
+
+      <div id="lounge-scroll" class="lounge-scroll">
+        <div class="sanctuary-inner">
+          <div id="coordinator-sanctuary" class="coordinator-sanctuary"></div>
+          <div id="departments-flow" class="departments-flow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right 35% (or Stacked Bottom in aux_pane / 100% in chat): Commander Digest Folio -->
+    <aside id="chat-pane" class="chat-pane" data-gate="stream" aria-label="指挥官中文进度舱">
+      <svg class="chat-corner-sketch" viewBox="0 0 204 204" aria-hidden="true">
+        <use href="#atelier-folio-motif"/>
+      </svg>
+
+      <!-- Pinned Top Zone: Mission Cockpit + 2-Tab Hairline Bar -->
+      <section class="mission-cockpit" data-gate="cockpit" aria-label="项目进度总览">
+        <div class="cockpit-top-row">
+          <h2 id="cockpit-title" class="cockpit-title">群聊看板</h2>
+          <span id="cockpit-status-pill" class="cockpit-status-pill" data-tone="waiting">待命中</span>
+        </div>
+
+        <p id="cockpit-goal" class="cockpit-goal">目标：等待启动协作会话</p>
+
+        <div class="cockpit-progress-block">
+          <div class="cockpit-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="cockpit-progressbar">
+            <div id="cockpit-progress-fill" class="cockpit-progress-fill" style="width:0%"></div>
+          </div>
+          <div class="cockpit-progress-meta">
+            <span id="cockpit-counts" class="cockpit-counts">暂无活跃席位</span>
+            <span id="cockpit-pct" class="cockpit-pct">0%</span>
+          </div>
+        </div>
+
+        <ol id="milestone-stepper" class="milestone-stepper" aria-label="四阶段推进进度"></ol>
+
+        <div id="cockpit-focus-strip" class="cockpit-focus-strip" data-tone="waiting">
+          <span id="cockpit-focus-prefix" class="cockpit-focus-prefix">当前动态</span>
+          <span id="cockpit-focus-text" class="cockpit-focus-text">画案已就绪，启动协作后自动同步中文分工与进展</span>
+        </div>
+
+        <nav id="folio-tabs" class="folio-tabs" role="tablist" aria-label="进度视图切换">
+          <button
+            type="button"
+            id="tab-btn-roster"
+            class="folio-tab-btn"
+            role="tab"
+            data-folio-tab="roster"
+            aria-selected="true"
+            aria-controls="roster-panel"
+          >全员分工</button>
+          <button
+            type="button"
+            id="tab-btn-timeline"
+            class="folio-tab-btn"
+            role="tab"
+            data-folio-tab="timeline"
+            aria-selected="false"
+            aria-controls="timeline-panel"
+          >中文进展流</button>
+        </nav>
+      </section>
+
+      <!-- Tab 1 Panel (DEFAULT): 全员分工 Roster Cards -->
+      <div id="roster-panel" class="folio-scroll-panel" role="tabpanel" aria-labelledby="tab-btn-roster">
+        <div id="roster-list" class="roster-list"></div>
+      </div>
+
+      <!-- Tab 2 Panel: 中文进展流 Human Timeline -->
+      <div id="timeline-panel" class="folio-scroll-panel" role="tabpanel" aria-labelledby="tab-btn-timeline" hidden>
+        <div class="timeline-subbar">
+          <div id="timeline-wave-tabs" class="timeline-wave-tabs" role="tablist" aria-label="进展轮次筛选"></div>
+          <div id="timeline-wave-meta" class="timeline-wave-meta"></div>
+        </div>
+        <div id="chat-stream-inner" class="chat-stream-inner"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 3. Light-Dismiss Manuscript & Member Detail Modal (<dialog closedby="any">) -->
+  <dialog id="studio-dialog" class="studio-dialog" closedby="any" aria-labelledby="studio-dialog-title">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <div class="dialog-title-row">
+          <img id="dialog-avatar" class="dialog-avatar" alt="" />
+          <div>
+            <h3 id="studio-dialog-title" class="dialog-title">成员与手稿详情</h3>
+            <div id="studio-dialog-subtitle" class="dialog-subtitle"></div>
+          </div>
+        </div>
+        <button type="button" id="dialog-close-btn" class="dialog-close-btn" aria-label="关闭弹窗">×</button>
+      </div>
+      <button type="button" id="dialog-file-box" class="dialog-file-box" hidden>
+        <span id="dialog-file-name" class="dialog-file-name"></span>
+        <span id="dialog-file-path" class="dialog-file-path"></span>
+        <span id="dialog-file-status" class="dialog-file-status"></span>
+      </button>
+      <div id="dialog-post-box" class="dialog-post-box"></div>
+    </div>
+  </dialog>
+
+  <!--__EMBEDDED_ASSETS__-->
+  <!--__EMBEDDED_SNAPSHOT__-->
+  <script>/*__INLINE_SILK_GL__*/</script>
+  <script>/*__INLINE_JS__*/</script>
+</body>
+</html>

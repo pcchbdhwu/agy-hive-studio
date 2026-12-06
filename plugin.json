@@ -1,0 +1,11 @@
+{
+  "name": "agy-hive-studio",
+  "displayName": "群聊看板 (Swarm Studio)",
+  "version": "6.1.0",
+  "description": "无冗余莫奈棉浆画境 × 指挥官中文进度舱 (Swarm Studio v6.1.0) — Zero-dependency native MCP App visualizer with WebGL2 Monet Cotton Atelier, Zero-Token Chinese Semantic Humanizer & Commander Digest Folio for Google Antigravity /swarm teams, plus Google Model-Mastery skill pack.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开群聊看板查看当前 /swarm 莫奈海风棉浆画案与实时手账对话",
+    "用 google-model-mastery 规范优化当前 prompt 缓存前缀与路由"
+  ]
+}
