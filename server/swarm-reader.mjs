@@ -11,7 +11,7 @@ const TAG_RE = /\[([a-zA-Z0-9_-]+)\]/;
 const MENTION_RE = /@([a-zA-Z0-9_-]+)/g;
 const VERDICT_RE = /VERDICT:\s*(PASS|REWORK|BLOCK)\b/i;
 const ASTRA_MODEL_RE = /\b(gpt-6(?:\.2)?-astra)\b/;
-const ABS_PATH_RE = /[A-Za-z]:\\[^\s`"'<>|*?]+?\.[A-Za-z0-9]{1,10}\b/g;
+const ABS_PATH_RE = /(?:[A-Za-z]:[\\/]|\/(?:tmp|var|Users|home|opt|private|mnt|root|app|workspace|srv)\/)[^\s`"'<>|*?]+?\.[A-Za-z0-9]{1,10}\b/g;
 const COMPLETION_TAG_RE = /\[(done|contract|verdict|review|report|accepted|amend[^\]]*)\]/i;
 const VERDICT_PASS_RE = /VERDICT:\s*PASS\b/i;
 const MONITOR_RE = /^monitor(-\d+)?$/i;
@@ -252,7 +252,7 @@ function isNonDeliverableSystemPath(candidate) {
   const norm = candidate.replace(/\//g, "\\");
   if (BLOCKED_FILE_EXT_RE.test(norm)) return true;
   if (BLOCKED_PATH_SEG_RE.test(norm)) return true;
-  const base = path.basename(norm);
+  const base = path.win32.basename(norm);
   if (BLOCKED_FILE_NAME_RE.test(base)) return true;
   return false;
 }
